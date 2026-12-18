@@ -16,8 +16,10 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  Moon,
   Send,
   Sparkles,
+  Sun,
   Terminal,
   Twitter,
   X,
@@ -106,7 +108,16 @@ const navItems = [
 function App() {
   const [activeRole, setActiveRole] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    const stored = window.localStorage.getItem('portfolio-theme');
+    return stored === 'light' ? 'light' : 'dark';
+  });
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     const roleTimer = window.setInterval(() => {
@@ -161,15 +172,26 @@ function App() {
             Let&apos;s talk <ArrowUpRight size={15} />
           </a>
         </nav>
-        <button
-          className="menu-toggle"
-          type="button"
-          onClick={() => setIsMenuOpen((open) => !open)}
-          aria-expanded={isMenuOpen}
-          aria-label={isMenuOpen ? 'Close navigation' : 'Open navigation'}
-        >
-          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="header-actions">
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <button
+            className="menu-toggle"
+            type="button"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? 'Close navigation' : 'Open navigation'}
+          >
+            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </header>
 
       <main>

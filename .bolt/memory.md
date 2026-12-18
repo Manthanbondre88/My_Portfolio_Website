@@ -12,30 +12,31 @@
 
 ## Visual design & UX direction
 
-- Dark mode base with indigo/violet accent (#6366F1); hero uses editorial light grey/off-white, monochrome black-and-white treatment with oversized extra-bold condensed type.
+- Default theme is dark mode (indigo/violet accent #6366F1); hero uses editorial light grey/off-white, monochrome black-and-white treatment with oversized extra-bold condensed type.
+- Theme toggle: sun/moon button in the sticky header flips the entire site between dark and light; defaults to dark for first-time visitors, choice persisted across visits (browser storage).
+- Light mode: dark sections (Skills, Projects, Contact) become soft off-white with dark text; indigo accents remain; buttons/borders adjust for contrast. Transitions are smooth, not abrupt. All components (cards, modals, footer) must theme correctly — new components need both theme variants.
 - Hero pattern: overlapping typography lines (solid heading + thin black-outline transparent heading), centered portrait overlapping text, circular outlined arrow button, floating gradient orbs, developer avatar with laptop.
-- Section headings use a solid + outlined italic word pattern; outline text must be styled so stroke color differs from the (transparent) fill, otherwise words render invisible — fixed for all section headings.
+- Section headings use a solid + outlined italic word pattern; outline text stroke color must differ from the transparent fill or words render invisible — verified for both themes.
 - Typography: Google Font 'Inter'; generous spacing, precise alignment, minimal UI chrome.
 - Animations: typing cycle (3 roles), IntersectionObserver fade-ins, skill bar width animation, card hover scale+shadow, floating orbs — gated behind `prefers-reduced-motion`.
 - UX: sticky header with blur backdrop, hamburger mobile nav, smooth scroll anchors; responsive at 375/768/1280px.
-- Projects: 3-column card grids; cards fully clickable via click or keyboard, opening a modal popup with project name/number, longer description, and a "Tech stack" list. Modal closes via X, backdrop click, or Escape.
-- Project cards include GitHub and "Live demo" links; these must not trigger the card's modal when clicked.
-- Contact section: no email/form — a "Let's chat on WhatsApp" card with a prefilled first message; owner's WhatsApp number is stored in the code (do not restate it in memory).
-- Patterns: two-column about + stat cards, animated progress bars vs. tag cloud for skills, vertical timeline.
+- Projects: 3-column card grids; fully clickable cards open a modal with name/number, longer description, and "Tech stack" list; modal closes via X, backdrop, or Escape. Cards include GitHub and "Live demo" links that must not trigger the modal.
+- Contact: no email/form — a "Let's chat on WhatsApp" card with a prefilled first message; owner's WhatsApp number is embedded in a deep link in code (do not restate it).
+- Patterns: two-column about + stat cards, animated progress bars for skills, vertical timeline.
 
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React (JSX, Tailwind, lucide-react icons, `@/` path alias per `.bolt/prompt`); user originally said pure HTML/CSS/JS but site was implemented in the framework template.
-- Contact preference (explicit): all connection requests route via WhatsApp; no email contact path. Number is embedded in a WhatsApp deep link and shown publicly — user was warned about scraper/spam risk; may be hidden later if it becomes a problem.
-- Former contact form and its styles removed; Formspree plan is now obsolete.
-- Real GitHub profile URL provided by user (github.com/Manthanbondre88); wired into both the contact social links and each project card's GitHub link.
-- Live demo links remain placeholders pending real URLs; LinkedIn real, Twitter/X still placeholder.
-- Starter project descriptions and tech stacks written for all three projects; user may want rewording.
-- Production build and type/lint checks pass after GitHub link changes.
+- Theme switching implemented via light-theme style overrides plus a persisted toggle in the header (user-requested feature); build passes after this change.
+- Contact preference (explicit): all connection requests route via WhatsApp; no email contact path. Number is publicly visible in the deep link — user warned about scraper/spam risk; may be hidden later.
+- Former contact form removed; Formspree plan obsolete.
+- Real GitHub profile URL (github.com/Manthanbondre88) wired into contact social links and each project card's GitHub link.
+- Live demo links remain placeholders; LinkedIn real, Twitter/X still placeholder.
+- Project descriptions and tech stacks are starter drafts for all three projects; user may want rewording.
 
 ## Open questions & assumptions
 
-- Remaining content (bio, experience entries, education, stats, other social links, demo URLs, photo/logo assets) is placeholder; project descriptions/tech stacks are starter drafts awaiting confirmation.
-- Whether the visible WhatsApp number should be hidden (button-only) if spam occurs — pending user feedback.
+- Remaining content (bio, experience, education, stats, other social links, demo URLs, photo/logo assets) is placeholder.
+- Whether the visible WhatsApp number should be hidden (button-only) if spam occurs — pending feedback.
 - Clarify whether "pure HTML/CSS/JS" constraint still applies given the Vite-React implementation.
 - Awaiting real live demo URLs for the three project cards.
