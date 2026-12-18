@@ -90,7 +90,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-heading { margin: 0 auto clamp(56px, 7vw, 96px); max-width: 1220px; }.section-heading-dark { color: var(--on-night); }
 .section-heading h2 { font-size: clamp(3rem, 7.1vw, 7.5rem); font-weight: 800; letter-spacing: -.09em; line-height: .91; margin: 0; max-width: 900px; }
 .section-heading h2 em { color: transparent; font-style: normal; -webkit-text-stroke: 1px var(--ink); }
-.section-heading-dark h2 em { -webkit-text-stroke-color: var(--paper); }
+.section-heading-dark h2 em { -webkit-text-stroke-color: var(--on-night); }
+
+:root[data-theme='light'] .section-heading h2 em { -webkit-text-stroke-color: var(--ink); }
+:root[data-theme='light'] .section-heading-dark h2 em { -webkit-text-stroke-color: var(--ink); }
+:root[data-theme='light'] .hero-title-outline { -webkit-text-stroke-color: rgba(17, 18, 20, 0.72); }
 .section-index { color: var(--primary-600); }
 .about-grid, .skills-layout, .contact-grid { display: grid; gap: clamp(38px, 8vw, 130px); grid-template-columns: minmax(230px, .72fr) minmax(0, 1.28fr); margin: 0 auto; max-width: 1220px; }
 .portrait-column { position: relative; }.portrait-placeholder { align-items: center; background: #d5d7d2; border: 1px solid var(--line-light); border-radius: 50%; display: flex; height: clamp(200px, 23vw, 290px); justify-content: center; margin: 0 auto; overflow: hidden; position: relative; width: clamp(200px, 23vw, 290px); }

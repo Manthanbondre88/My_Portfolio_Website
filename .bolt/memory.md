@@ -15,8 +15,8 @@
 - Default theme is dark mode (indigo/violet accent #6366F1); hero uses editorial light grey/off-white, monochrome black-and-white treatment with oversized extra-bold condensed type.
 - Theme toggle: sun/moon button in the sticky header flips the entire site between dark and light; defaults to dark for first-time visitors, choice persisted across visits (browser storage).
 - Light mode: dark sections (Skills, Projects, Contact) become soft off-white with dark text; indigo accents remain; buttons/borders adjust for contrast. Transitions are smooth, not abrupt. All components (cards, modals, footer) must theme correctly — new components need both theme variants.
-- Hero pattern: overlapping typography lines (solid heading + thin black-outline transparent heading), centered portrait overlapping text, circular outlined arrow button, floating gradient orbs, developer avatar with laptop.
-- Section headings use a solid + outlined italic word pattern; outline text stroke color must differ from the transparent fill or words render invisible — verified for both themes.
+- Hero pattern: overlapping typography lines (solid heading + thin outline transparent heading), centered portrait overlapping text, circular outlined arrow button, floating gradient orbs, developer avatar with laptop.
+- Section headings use a solid + outlined italic word pattern. Outline stroke color must always contrast with the background: light outline in dark mode, dark (black) outline in light mode — user explicitly required every outlined text to switch stroke color with theme; verified fixed for hero "BONDRE", "visible." in Selected work, "Builder by choice." in About, and all other text.
 - Typography: Google Font 'Inter'; generous spacing, precise alignment, minimal UI chrome.
 - Animations: typing cycle (3 roles), IntersectionObserver fade-ins, skill bar width animation, card hover scale+shadow, floating orbs — gated behind `prefers-reduced-motion`.
 - UX: sticky header with blur backdrop, hamburger mobile nav, smooth scroll anchors; responsive at 375/768/1280px.
@@ -27,7 +27,8 @@
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React (JSX, Tailwind, lucide-react icons, `@/` path alias per `.bolt/prompt`); user originally said pure HTML/CSS/JS but site was implemented in the framework template.
-- Theme switching implemented via light-theme style overrides plus a persisted toggle in the header (user-requested feature); build passes after this change.
+- Theme switching implemented via light-theme style overrides plus a persisted toggle in the header (user-requested feature); build passes after changes.
+- Text visibility in light mode is a standing requirement: outlined/stroked text must flip to a black outline in light theme so nothing is invisible (explicitly requested and verified; user may report further faint text).
 - Contact preference (explicit): all connection requests route via WhatsApp; no email contact path. Number is publicly visible in the deep link — user warned about scraper/spam risk; may be hidden later.
 - Former contact form removed; Formspree plan obsolete.
 - Real GitHub profile URL (github.com/Manthanbondre88) wired into contact social links and each project card's GitHub link.
@@ -40,3 +41,4 @@
 - Whether the visible WhatsApp number should be hidden (button-only) if spam occurs — pending feedback.
 - Clarify whether "pure HTML/CSS/JS" constraint still applies given the Vite-React implementation.
 - Awaiting real live demo URLs for the three project cards.
+- Possible further light-mode visibility reports from user — watch for section-specific tuning requests.
