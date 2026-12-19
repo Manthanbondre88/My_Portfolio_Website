@@ -6,7 +6,7 @@ const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'my-portfolio';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: `/${repoName}/`,
+  base: `/`,
   plugins: [react()],
   resolve: {
     alias: {
