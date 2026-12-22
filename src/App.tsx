@@ -226,29 +226,39 @@ function App() {
             <h2>Curious by nature.<br /><em>Builder by choice.</em></h2>
           </div>
          
-          <div className="about-grid">
-            <div className="portrait-column reveal reveal-delay-1">
-              <div className="portrait-placeholder">
-                <div className="portrait-ring" />
+    
+<div className="about-grid">
+  <div className="portrait-column reveal reveal-delay-1">
+    <div className="portrait-placeholder">
+      <div className="portrait-ring" />
+      <img
+        src="/manthan-portrait.png"
+        alt="Manthan - Developer Portrait"
+        className="portrait-image"
+      />
+      <span className="portrait-caption">
+        Developer &amp; Tech Enthusiast
+      </span>
+    </div>
+    <span className="vertical-note">01 / 04</span>
+  </div>
 
-                <img
-                  src="/manthan-portrait.png"
-                  alt="Manthan - Developer Portrait"
-                  className="portrait-image"
-                />
+  <div className="about-copy reveal reveal-delay-2">
+    <p className="lead-copy">
+      I&apos;m a Computer Engineering student at GHRCEM, Nagpur, drawn to the space where technology meets useful ideas.
+    </p>
+    <p>
+      I learn by doing: exploring new tools, building projects, participating in hackathons, and finding better ways to turn a question into something people can use.
+    </p>
+    <p>
+      Right now, I&apos;m growing across software development, web technologies, artificial intelligence, and cloud computing — with a goal to create meaningful solutions and keep getting better at the craft.
+    </p>
+    <a className="text-link" href="#contact">
+      Let&apos;s connect <ArrowRight size={17} />
+    </a>
+  </div>
+</div>
 
-                <span className="portrait-caption">Developer & Tech Enthusiast</span>
-              </div>
-              <span className="vertical-note">01 / 04</span>
-            </div>
-
-            <div className="about-copy reveal reveal-delay-2">
-              <p className="lead-copy">I&apos;m a Computer Engineering student at GHRCEM, Nagpur, drawn to the space where technology meets useful ideas.</p>
-              <p>I learn by doing: exploring new tools, building projects, participating in hackathons, and finding better ways to turn a question into something people can use.</p>
-              <p>Right now, I&apos;m growing across software development, web technologies, artificial intelligence, and cloud computing — with a goal to create meaningful solutions and keep getting better at the craft.</p>
-              <a className="text-link" href="#contact">Let&apos;s connect <ArrowRight size={17} /></a>
-            </div>
-          </div>
           <div className="stats-grid reveal reveal-delay-3">
             <div className="stat-card"><strong>01</strong><span>Year of experience</span></div>
             <div className="stat-card"><strong>03</strong><span>Projects completed</span></div>
