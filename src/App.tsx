@@ -225,13 +225,21 @@ function App() {
             <span className="section-index">01 — About</span>
             <h2>Curious by nature.<br /><em>Builder by choice.</em></h2>
           </div>
-          <div className="about-grid">
-            <div className="portrait-column reveal reveal-delay-1">
-              <div className="portrait-placeholder">
-                <div className="portrait-ring" />
-                <div className="portrait-initials">MB</div>
-                <span className="portrait-caption">A work in progress</span>
-              </div>
+         <div className="about-grid">
+  <div className="portrait-column reveal reveal-delay-1">
+    <div className="portrait-placeholder">
+      <div className="portrait-ring" />
+
+      <img
+        src="/manthan-portrait.png"
+        alt="Manthan - Developer Portrait"
+        className="portrait-image"
+      />
+
+      <span className="portrait-caption">Developer & Tech Enthusiast</span>
+    </div>
+  </div>
+</div>
               <span className="vertical-note">01 / 04</span>
             </div>
             <div className="about-copy reveal reveal-delay-2">
