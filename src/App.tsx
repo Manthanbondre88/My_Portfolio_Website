@@ -229,7 +229,9 @@ function App() {
             <div className="portrait-column reveal reveal-delay-1">
               <div className="portrait-placeholder">
                 <div className="portrait-ring" />
-                <div className="portrait-initials">MB</div>
+                <div className="portrait-initials">
+                  <img src="/manthan-potrait.png" alt="potrait img"></img>
+                </div>
                 <span className="portrait-caption">A work in progress</span>
               </div>
               <span className="vertical-note">01 / 04</span>
